@@ -1,0 +1,163 @@
+[build-system]
+requires = ["setuptools>=57", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillbridge"
+authors = [
+    {name = "Niels Buwen", email = "dev@niels-buwen.de"},
+    {name = "Tobias Markus", email = "tobias_markus@gmx.net"},
+]
+description = "A seamless Python remote bridge to Cadence's Skill in Virtuoso"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.8"
+dependencies = []
+urls = {Repository = "https://github.com/unihd-cag/skillbridge"}
+license = {file = "LICENSE"}
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Information Technology",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "Topic :: Software Development",
+    "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+]
+dynamic = ["version"]
+
+[tool.setuptools.dynamic]
+version = {attr = "skillbridge.version.__version__"}
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-coverage",
+    "hypothesis",
+    "mypy",
+    "ruff>=0.2.1",
+]
+doc = [
+    "sphinx"
+]
+
+[project.scripts]
+skillbridge = "skillbridge.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["skillbridge*"]
+namespaces = false
+
+[tool.black]
+skip-string-normalization = true
+target-version = ["py38"]
+include = ".*[.]py$"
+exclude = "env"
+line-length = 100
+
+[tool.pytest.ini_options]
+addopts = "--cov=skillbridge --cov-report=html --cov-report=term:skip-covered --cov-branch --no-cov-on-fail"
+
+[tool.coverage.report]
+precision = 2
+exclude_also = ["raise NotImplementedError"]
+
+[tool.mypy]
+python_version = "3.8"
+files = "skillbridge"
+pretty = true
+show_error_context = true
+
+disallow_any_unimported = true
+disallow_any_expr = false
+disallow_any_decorated = false
+disallow_any_explicit = false
+disallow_any_generics = true
+disallow_subclassing_any = true
+
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+
+implicit_optional = false
+strict_optional = true
+
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_return_any = true
+warn_unreachable = true
+
+allow_untyped_globals = false
+allow_redefinition = false
+implicit_reexport = false
+strict_equality = true
+
+[tool.ruff]
+preview = true
+exclude = ["venv", "env", "build"]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "A003",
+    "ANN10", "ANN401",
+    "B028",
+    "COM812",
+    "CPY001",
+    "D",
+    "EM101", "EM102",
+    "FBT001", "FBT002",
+    "G004",
+    "ISC001",
+    "N999",
+    "PLR0911", "PLR6301",
+    "PLW1641", "PLW3201",
+    "PT001", "PT013",
+    "PTH123",
+    "RUF067",
+    "S101", "S108", "S310", "S311", "S404",
+    "T201",
+    "TC001", "TC002", "TC003",
+    "TID252",
+    "TRY003", "TRY004", "TRY400",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "ANN",
+    "ARG001",
+    "PLR2004",
+    "S603", "S607",
+    "SLF001",
+    "PERF203",
+    "B017",
+    "PT011",
+]
+"update_version.py" = [
+    "S603",
+    "S607",
+]
+"docs/conf.py" = [
+    "INP001",
+    "A001",
+]
+"*" = [
+    "Q000",
+]
+
+[tool.ruff.lint.pylint]
+max-args = 7
+
+[tool.ruff.format]
+docstring-code-format = true
+quote-style = "preserve"

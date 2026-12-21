@@ -18,6 +18,7 @@ This repository collects custom agent skills. A skill is a directory with a `SKI
 
 | Skill | Scripts | Description |
 |-------|---------|-------------|
+| `ai-virtuoso-skillbridge` | Python (`vb.py`) | Drive a running Cadence Virtuoso session over SSH with virtuoso-bridge-lite |
 | `changelog` | — | Create or update `doc/changelog.txt` from git history |
 | `cl` | — | Copy the platform guidance file (`CLAUDE.md` / `AGENTS.md` / `CODEX.md`) into the current project |
 | `git-add-commit` | — | Stage and commit with Uno Conventional Commits |
@@ -26,14 +27,17 @@ This repository collects custom agent skills. A skill is a directory with a `SKI
 | `pdf` | Python (8 scripts) | Full PDF manipulation suite |
 | `pdf-reading` | — | Read and extract content from PDFs |
 | `pyenv` | — | Python virtual environment management |
+| `reverse-netlist-to-schematic` | Python templates | Reverse flat SPICE/CDL netlists into Virtuoso schematics |
+| `schematic-rules` | Python (`install_rules.py`) | Install Virtuoso schematic drawing rules (`sch_rules.md`) into a project |
 | `stm32cubeide-build` | PowerShell | Build STM32CubeIDE projects |
 | `stm32cubeide-flash` | PowerShell | Flash firmware via OpenOCD |
 | `stm32cubeide-uart-verify` | PowerShell | Verify UART output against patterns |
 | `stm32mp135-build-flash` | PS + Python | Build, reset, flash and monitor STM32MP135 (Cortex-A7) firmware via the `do.ps1` pipeline |
 | `utf8-convert` | PowerShell | Convert files to UTF-8 encoding |
+| `virtuoso-skillbridge` | Python + shell (vendored SkillBridge 1.8.0) | Connect to and edit a running Virtuoso schematic via SkillBridge |
 | `vscode-cpp-tag` | Python | Generate VS Code C++ IntelliSense configs |
 
-The Claude directory keeps the underscore name `stm32mp135_build_flash`; every derived tree must use the kebab-case name.
+The Claude directory keeps the underscore names `stm32mp135_build_flash`, `ai_virtuoso-skillbridge`, and `schematic_rules`; every derived tree must use the kebab-case name.
 
 ## DSH skill format
 
