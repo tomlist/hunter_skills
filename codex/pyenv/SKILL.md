@@ -1,6 +1,6 @@
 ---
 name: pyenv
-description: Initialize and manage a Python virtual environment for the current working directory. Use this skill whenever the user needs to run Python code, install Python packages, or use pip/uv — even if they don't explicitly mention virtual environments. Prefers uv (fast Python package manager) when available, falls back to standard venv+pip. Trigger on: python, pip, uv, .py files, running scripts, installing packages, Jupyter, or any mention of Python tooling.
+description: "Initialize and manage a Python virtual environment for the current working directory. Use this skill whenever the user needs to run Python code, install Python packages, or use pip/uv — even if they don't explicitly mention virtual environments. Prefers uv (fast Python package manager) when available, falls back to standard venv+pip. Trigger on: python, pip, uv, .py files, running scripts, installing packages, Jupyter, or any mention of Python tooling."
 ---
 
 # pyenv — Python Virtual Environment Manager
